@@ -150,7 +150,11 @@ do_start() {
   blue "starting web app on ${WEB_BASE}"
   (
     cd "$ROOT/frontend"
-    NEXT_PUBLIC_API_URL="${API_BASE}/api/v1" nohup npm run dev -- \
+    ACCESS_CODE_VALUE=""
+    if [ -f "$ROOT/.env" ]; then
+      ACCESS_CODE_VALUE="$(grep -E '^ACCESS_CODE=' "$ROOT/.env" | tail -1 | cut -d= -f2-)"
+    fi
+    ACCESS_CODE="$ACCESS_CODE_VALUE" NEXT_PUBLIC_API_URL="${API_BASE}/api/v1" nohup npm run dev -- \
       -H 0.0.0.0 -p "$WEB_PORT" > "$RUN_DIR/web.log" 2>&1 &
     echo $! > "$RUN_DIR/web.pid"
   )
