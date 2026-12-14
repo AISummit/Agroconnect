@@ -1,0 +1,45 @@
+# Python / build artefacts
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+
+# Virtualenvs
+.venv/
+venv/
+env/
+
+# Local state that must not leak into the image
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+agroconnect.db
+uploads/
+.env
+.env.*
+!.env.example
+backend/uploads/
+
+# Tests and docs are not needed to run the API
+tests/
+docs/
+
+# VCS / editor / OS
+.git/
+.gitignore
+.github/
+.vscode/
+.idea/
+*.swp
+.DS_Store
+
+# Local tooling output
+*.log
+*.tmp

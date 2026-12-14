@@ -1,0 +1,63 @@
+{
+  "expo": {
+    "name": "AgroConnect AI",
+    "slug": "agroconnect-ai",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "scheme": "agroconnect",
+    "userInterfaceStyle": "light",
+    "newArchEnabled": true,
+    "backgroundColor": "#faf8f3",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "ng.agroconnect.ai",
+      "infoPlist": {
+        "NSLocationWhenInUseUsageDescription": "AgroConnect uses your location to put your produce on the map and to find nearby listings.",
+        "NSCameraUsageDescription": "AgroConnect uses the camera to photograph produce for your listings."
+      }
+    },
+    "android": {
+      "package": "ng.agroconnect.ai",
+      "permissions": [
+        "ACCESS_COARSE_LOCATION",
+        "ACCESS_FINE_LOCATION",
+        "CAMERA",
+        "RECEIVE_BOOT_COMPLETED",
+        "VIBRATE"
+      ]
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "single"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-secure-store",
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "AgroConnect uses your location to place your produce listing on the map."
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "AgroConnect needs access to your photos so you can add pictures to a listing.",
+          "cameraPermission": "AgroConnect needs the camera so you can photograph produce for a listing."
+        }
+      ],
+      [
+        "expo-notifications",
+        {
+          "color": "#14532d"
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": false
+    },
+    "extra": {
+      "apiUrl": "http://localhost:8000/api/v1"
+    }
+  }
+}

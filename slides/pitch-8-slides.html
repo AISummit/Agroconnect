@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>AGROCONNECT AI — 8 slide deck</title>
+<style>
+  :root{--fresh:#4ade80;--sand:#faf8f3;--line:rgba(255,255,255,.14)}
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:#04150d;color:var(--sand);font-family:Inter,"Segoe UI",system-ui,-apple-system,sans-serif}
+  .deck{height:100%;display:grid;place-items:center;padding:24px}
+  .slide{display:none;width:min(1120px,96vw);height:min(630px,88vh);background:linear-gradient(160deg,#0b2d1b,#082616 65%,#061c11);border:1px solid var(--line);border-radius:22px;padding:40px 46px;position:relative;overflow:hidden;box-shadow:0 40px 90px rgba(0,0,0,.45)}
+  .slide.active{display:flex;flex-direction:column;gap:16px}
+  .slide::after{content:"";position:absolute;right:-140px;bottom:-190px;width:430px;height:430px;background:radial-gradient(circle,rgba(34,197,94,.2),transparent 65%);pointer-events:none}
+  .eyebrow{font-size:11.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--fresh);font-weight:700}
+  h1{font-family:"Iowan Old Style",Palatino,Georgia,serif;font-size:44px;line-height:1.04;margin:0}
+  h2{font-family:"Iowan Old Style",Palatino,Georgia,serif;font-size:32px;line-height:1.12;margin:0}
+  h3{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--fresh);margin:0 0 6px}
+  p,li{font-size:15px;line-height:1.5;margin:0;color:#e8f1ea}
+  ul{margin:0;padding-left:18px;display:grid;gap:8px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .card{background:rgba(255,255,255,.055);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+  .stat{font-family:"Iowan Old Style",Palatino,Georgia,serif;font-size:38px;line-height:1;color:#fff}
+  .stat small{display:block;font-family:Inter,sans-serif;font-size:11.5px;line-height:1.4;color:#a9c3b4;margin-top:8px}
+  .muted{color:#a9c3b4}
+  .src{font-size:10.5px;color:#8aa897;line-height:1.5}
+  .foot{margin-top:auto;display:flex;justify-content:space-between;gap:12px;font-size:11px;color:#87a596;border-top:1px solid var(--line);padding-top:10px}
+  .pill{display:inline-flex;padding:4px 10px;border-radius:999px;border:1px solid rgba(74,222,128,.45);color:#cdf8de;font-size:11px;font-weight:600}
+  .credit{display:grid;gap:12px}
+  .row{display:flex;justify-content:space-between;align-items:center;gap:18px;border:1px solid var(--line);border-radius:14px;padding:14px 18px;background:rgba(255,255,255,.05)}
+  .row strong{font-size:17px}
+  .hint{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);font-size:11px;color:#7d9a8b}
+  /* news cards */
+  .news{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .news article{background:rgba(255,255,255,.055);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+  .news img{width:100%;height:128px;object-fit:cover;display:block}
+  .news h4{font-size:12.5px;line-height:1.22;margin:9px 12px 6px;font-weight:700;color:#fff}
+  .news .src{margin:0 12px 10px}
+  @media print{body{background:#fff}.deck{display:block;padding:0}.slide{display:block!important;page-break-after:always;width:100%;height:auto;border-radius:0;box-shadow:none}.hint{display:none}}
+</style>
+</head>
+<body>
+<div class="deck">
+
+<section class="slide active">
+  <div class="eyebrow">AGROCONNECT AI · Kwara State, Nigeria</div>
+  <h1>From farm to market,<br/>without the waste.</h1>
+  <p class="muted" style="font-size:15.5px">An AI coordination layer for African agriculture — and the news that makes it urgent.</p>
+  <div class="news" style="margin-top:2px">
+    <article><img src="assets/bd-3-5trn.jpg" alt="Post-harvest losses in Nigeria" /><h4>Annual N3.5trn post-harvest loss swallows five-year agric budget</h4><p class="src">BusinessDay · 4 Sep 2024</p></article>
+    <article><img src="assets/naira-usaid-50.jpg" alt="USAID on post-harvest losses" /><h4>Post-harvest losses for fresh produce at almost 50% in Nigeria — USAID</h4><p class="src">Nairametrics · 21 Apr 2024</p></article>
+    <article><img src="assets/bd-coldchain.jpg" alt="Cold chain and food loss" /><h4>Nigeria can tackle N3.5trn post-harvest losses with effective cold chain</h4><p class="src">BusinessDay · 12 Sep 2024</p></article>
+  </div>
+  <div class="foot"><span>Headlines and photographs are the publishers' own; each card names outlet and date.</span><span>1 / 8</span></div>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">In the news · Nigeria</div>
+  <h2>Half the fresh food is lost after harvest</h2>
+  <div class="news" style="margin-top:2px">
+    <article><img src="assets/bd-tomato-prices.jpg" alt="Tomato price rise" /><h4>Easter: rising prices of tomato and pepper squeeze consumers (big basket +71%)</h4><p class="src">BusinessDay · 18 Apr 2025</p></article>
+    <article><img src="assets/star-tuta-absoluta.png" alt="Tomato pest outbreak" /><h4>Tomato farmers hit hard as pest outbreak costs Nigeria N1.3bn</h4><p class="src">TheStar · 10 May 2025</p></article>
+    <article><img src="assets/independent-luxury.jpg" alt="Tomato prices in Nigeria" /><h4>Again, tomatoes are now luxury in Nigerian kitchens</h4><p class="src">Independent · 26 Jun 2025</p></article>
+  </div>
+  <p class="muted">Loss is post-farm — storage, handling, transport — and it shows up as price: a big basket of tomatoes rose 71% between January and April 2025.</p>
+  <div class="foot"><span>Sources: BusinessDay · Nairametrics · TheStar · Independent</span><span>2 / 8</span></div>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">In the news · Kwara State</div>
+  <h2>In Kwara, 40% of every harvest is still lost</h2>
+  <div class="news" style="margin-top:2px">
+    <article><img src="assets/freshfact-okolowo.jpg" alt="Ilorin market gridlock" /><h4>Tomatoes, peppers and onions sellers count losses as Oko-Olowo expressway stays gridlocked</h4><p class="src">FreshFact · Ilorin · 2 Mar 2025</p></article>
+    <article><img src="assets/nfp-40pc.jpg" alt="NSPRI Kwara post-harvest loss" /><h4>Kwara farmers were still losing 40 per cent of their harvest every season</h4><p class="src">NFP Connects / NSPRI Ilorin · 2026</p></article>
+    <article><img src="assets/dailytrust-silos.png" alt="Storage facilities needed in Nigeria" /><h4>Nigeria needs 300 storage facilities to address post-harvest losses — NSPRI</h4><p class="src">Daily Trust · NSPRI · 21 Apr 2024</p></article>
+  </div>
+  <p class="muted">Transport is the top constraint on Kwara tomato margins (IJAER study across Ilorin, Omu-Aran and Offa); NSPRI's 300-hub estimate is national, with the institute based in Ilorin.</p>
+  <div class="foot"><span>Sources: FreshFact · NFP Connects / NSPRI Ilorin · Daily Trust / NSPRI · IJAER</span><span>3 / 8</span></div>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">The solution</div>
+  <h2>One coordination layer, five jobs</h2>
+  <div class="grid2">
+    <ul>
+      <li><strong>See real supply</strong> — live listings in Nigerian units, with grade, location and usable window.</li>
+      <li><strong>Match honestly</strong> — weighted, explained buyer-supplier scores, not a black box.</li>
+      <li><strong>Price with proof</strong> — every observation carries source, timestamp, confidence and staleness.</li>
+      <li><strong>Move it</strong> — costed transport with confirmed availability, consolidation and proof of delivery.</li>
+      <li><strong>Count what was saved</strong> — rescued produce only after delivery proof.</li>
+    </ul>
+    <div class="card">
+      <h3>AI does the busywork</h3>
+      <p>Eight agents — supply, demand, market, matching, logistics, quality, negotiation and risk — run in one LangGraph, then stop for human approval before any money moves.</p>
+      <p class="pill" style="margin-top:12px">The AI proposes. A person commits.</p>
+    </div>
+  </div>
+  <div class="foot"><span>Product</span><span>4 / 8</span></div>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">How it works</div>
+  <h2>Ask in plain language, get an explained plan</h2>
+  <div class="grid3">
+    <div class="card"><h3>1 · Capture</h3><p>Farmer lists 200 crates of tomato by web, voice or WhatsApp. Extraction asks for confirmation before saving.</p></div>
+    <div class="card"><h3>2 · Coordinate</h3><p>Agents pull real buyers, verified prices, distance and risk — every step timed and traceable.</p></div>
+    <div class="card"><h3>3 · Commit</h3><p>Farmer approves; orders are created once, stock reserved atomically, then payment, delivery and impact follow.</p></div>
+  </div>
+  <ul style="margin-top:2px">
+    <li>The live command centre shows each execution, tool call, token count and pending approval.</li>
+    <li>Works without paid integrations: deterministic agent provider, sandbox payments, dry-run WhatsApp — all labelled.</li>
+  </ul>
+  <div class="foot"><span>Workflow</span><span>5 / 8</span></div>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">Demo</div>
+  <h2>200 crates, 48 hours, two buyers</h2>
+  <div class="grid2">
+    <ul>
+      <li><code>LST-DEMO200</code>: 200 crates of grade-A tomato, ₦18,000/crate, Ilorin West, 48 h usable.</li>
+      <li>Matching ranks buyer A at <strong>98.9</strong> and buyer B at <strong>98.6</strong>, with the factor breakdown shown.</li>
+      <li>Transport is costed; the task waits at <strong>awaiting approval</strong>.</li>
+      <li>On approval: two orders, 100 crates each, <strong>₦1,827,000</strong> each, stock reserved exactly once.</li>
+    </ul>
+    <div class="card"><h3>Why it lands</h3><p class="muted" style="font-size:14px">The same journey runs today from a browser and from the API. Nothing is a scripted screen: orders, reservations, agent executions and the impact ledger are database rows you can query afterwards.</p></div>
+  </div>
+  <div class="foot"><span>End-to-end scenario</span><span>6 / 8</span></div>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">Proof</div>
+  <h2>Built and verified, not promised</h2>
+  <div class="grid3">
+    <div class="card"><div class="stat">451<small>backend tests passing, including concurrent reservations and replayed payment webhooks</small></div></div>
+    <div class="card"><div class="stat">244<small>API routes across 27 domain modules, OpenAPI documented</small></div></div>
+    <div class="card"><div class="stat">20+<small>role-aware screens, plus an offline-first Expo mobile app</small></div></div>
+  </div>
+  <p class="muted">Next: quality intelligence, risk signals, forecasting, WhatsApp/voice and cold-storage screens — endpoints already live, labelled "coming soon" in the product.</p>
+  <div class="foot"><span>Verification</span><span>7 / 8</span></div>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">With thanks</div>
+  <h2>Credits</h2>
+  <div class="credit">
+    <div class="row"><div><strong>Neo by Project Discovery</strong><div class="src">Agent platform used to design, build, test and operate AGROCONNECT AI</div></div><span class="pill">Build partner</span></div>
+    <div class="row"><div><strong>DeepSeek</strong><div class="src">Model and reasoning infrastructure behind the AI experience</div></div><span class="pill">AI partner</span></div>
+    <div class="row"><div><strong>Kwara AI</strong><div class="src">Organiser of the programme and host of the Kwara build</div></div><span class="pill">Organiser</span></div>
+  </div>
+  <p class="muted" style="margin-top:auto">Thank you — and let's run the demo.</p>
+  <div class="foot"><span>Credits</span><span>8 / 8</span></div>
+</section>
+
+</div>
+<div class="hint">← → to navigate · P to print / save as PDF</div>
+<script>
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  let i = 0;
+  function show(n){ i = Math.max(0, Math.min(slides.length - 1, n)); slides.forEach((s,idx)=>s.classList.toggle('active', idx===i)); }
+  document.addEventListener('keydown', e => {
+    if (['ArrowRight',' ','PageDown'].includes(e.key)) { e.preventDefault(); show(i+1); }
+    if (['ArrowLeft','PageUp'].includes(e.key)) { e.preventDefault(); show(i-1); }
+    if (e.key.toLowerCase() === 'p') { e.preventDefault(); window.print(); }
+  });
+  document.addEventListener('click', e => { if (!e.target.closest('a')) show(i+1); });
+</script>
+</body>
+</html>

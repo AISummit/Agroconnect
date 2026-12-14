@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>AGROCONNECT AI — Full Deck</title>
+<style>
+  :root {
+    --forest-900:#082616; --forest-800:#0d361f; --forest-700:#114526; --forest-600:#14532d;
+    --fresh:#22c55e; --fresh-soft:#4ade80; --sand:#faf8f3; --ink:#0b1f16; --muted:#5b6b62;
+    --line:rgba(255,255,255,.12);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:#04150d;color:var(--sand);font-family:Inter,"Segoe UI",system-ui,-apple-system,sans-serif}
+  .deck{height:100%;display:grid;place-items:center;padding:24px}
+  .slide{display:none;width:min(1180px,96vw);height:min(680px,88vh);background:linear-gradient(160deg,#0b2d1b,#082616 60%,#061c11);border:1px solid var(--line);border-radius:22px;padding:44px 52px;position:relative;overflow:hidden;box-shadow:0 40px 90px rgba(0,0,0,.45)}
+  .slide.active{display:flex;flex-direction:column;gap:18px}
+  .slide::after{content:"";position:absolute;inset:auto -120px -180px auto;width:420px;height:420px;background:radial-gradient(circle,rgba(34,197,94,.22),transparent 65%);pointer-events:none}
+  .eyebrow{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--fresh-soft);font-weight:700}
+  h1{font-family:"Iowan Old Style",Palatino,Georgia,serif;font-size:52px;line-height:1.05;margin:0}
+  h2{font-family:"Iowan Old Style",Palatino,Georgia,serif;font-size:34px;line-height:1.12;margin:0}
+  h3{font-size:15px;margin:0 0 6px;color:var(--fresh-soft);letter-spacing:.04em;text-transform:uppercase}
+  p,li{font-size:15.5px;line-height:1.55;color:#e6f0e9;margin:0}
+  ul{margin:0;padding-left:18px;display:grid;gap:9px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .card{background:rgba(255,255,255,.055);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+  .stat{font-family:"Iowan Old Style",Palatino,Georgia,serif;font-size:38px;color:#fff;line-height:1}
+  .stat small{display:block;font-family:Inter,sans-serif;font-size:12.5px;color:#a9c3b4;margin-top:8px;line-height:1.4}
+  .muted{color:#a9c3b4}
+  .tiny{font-size:11.5px;color:#8ba898;line-height:1.45}
+  .pill{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;border:1px solid rgba(74,222,128,.4);color:#c9f7dc;font-size:11.5px;font-weight:600}
+  .foot{margin-top:auto;display:flex;justify-content:space-between;align-items:center;font-size:11.5px;color:#87a596;border-top:1px solid var(--line);padding-top:10px}
+  code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;background:rgba(255,255,255,.08);padding:2px 6px;border-radius:6px}
+  .credit{display:grid;gap:14px;margin-top:10px}
+  .credit .row{display:flex;justify-content:space-between;align-items:center;gap:18px;border:1px solid var(--line);border-radius:14px;padding:16px 20px;background:rgba(255,255,255,.05)}
+  .credit strong{font-size:19px}
+  .hint{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);font-size:11.5px;color:#7d9a8b}
+  @media print{body{background:#fff}.deck{display:block;padding:0}.slide{display:block!important;page-break-after:always;box-shadow:none;margin:0;width:100%;height:auto;border-radius:0}.hint{display:none}}
+</style>
+</head>
+<body>
+<div class="deck">
+
+<section class="slide active">
+  <div class="eyebrow">AGROCONNECT AI · Kwara State, Nigeria</div>
+  <h1>From farm to market,<br/>without the waste.</h1>
+  <p class="muted" style="font-size:19px;max-width:760px">An AI coordination layer for agricultural supply chains — supply, demand, verified prices, transport and proof of delivery in one shared record.</p>
+  <div class="grid4" style="margin-top:auto">
+    <div class="card"><div class="stat">8<small>AI agents in one orchestrated graph</small></div></div>
+    <div class="card"><div class="stat">244<small>live API routes, documented with OpenAPI</small></div></div>
+    <div class="card"><div class="stat">451<small>backend tests passing</small></div></div>
+    <div class="card"><div class="stat">20+<small>role-aware screens + Expo mobile app</small></div></div>
+  </div>
+  <div class="foot"><span>Reducing food waste. Connecting farmers. Feeding communities.</span><span>Slide 1 / 20</span></div>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">The problem</div>
+  <h2>Food is lost in the gap, not on the farm</h2>
+  <div class="grid3" style="margin-top:4px">
+    <div class="card"><div class="stat">40%<small>of every harvest lost each season by farmers in Kwara State — NSPRI, Ilorin</small></div></div>
+    <div class="card"><div class="stat">₦3.5tn<small>Nigeria's annual post-harvest loss, more than the five-year federal agriculture budget — BusinessDay, Sep 2024</small></div></div>
+    <div class="card"><div class="stat">~50%<small>of fresh produce lost post-harvest nationally — USAID (Apr 2024) and FAO (Sep 2024)</small></div></div>
+  </div>
+  <ul style="margin-top:4px">
+    <li><strong>Transport is the choke point.</strong> In Kwara, transport cost is the single biggest drag on tomato marketing margins, with poor road infrastructure second — IJAER tomato marketing study across Ilorin, Omu-Aran and Offa.</li>
+    <li><strong>Cold capacity barely exists.</strong> NSPRI estimates Nigeria needs ~300 cold-chain hubs (10 per LGA); fewer than 10 exist today.</li>
+    <li><strong>Prices whipsaw.</strong> A big basket of tomatoes rose 71% (₦35,000 → ₦60,000) between January and April 2025 — BusinessDay.</li>
+  </ul>
+  <div class="foot"><span>Sources: NSPRI · BusinessDay · USAID · FAO · IJAER</span><span>Slide 2 / 20</span></div>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">Why current tools fail</div>
+  <h2>Four broken links in the chain</h2>
+  <div class="grid2">
+    <div class="card"><h3>1 · Fragmented discovery</h3><p>Supply lives in WhatsApp groups and phone books. Buyers cannot see what exists today, in what grade, where.</p></div>
+    <div class="card"><h3>2 · No trustworthy price</h3><p>Quoted prices have no source, no timestamp and no confidence — so nobody can prove a fair offer.</p></div>
+    <div class="card"><h3>3 · Transport is blind</h3><p>Nobody knows which truck is free, what it can carry, or what the trip should cost before committing.</p></div>
+    <div class="card"><h3>4 · Waste is invisible</h3><p>Produce spoils quietly. No one tracks usable hours, matches urgent stock to nearby buyers, or counts what was actually rescued.</p></div>
+  </div>
+  <p class="muted" style="margin-top:4px">The result: farmers sell late and cheap, buyers overpay, and edible food rots in transit. Adding another listing board does not fix coordination.</p>
+  <div class="foot"><span>Diagnosis from field research and platform discovery</span><span>Slide 3 / 20</span></div>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">The product</div>
+  <h2>Coordination infrastructure, not another marketplace</h2>
+  <div class="grid2">
+    <ul>
+      <li><strong>One record per trade</strong> — listing → match → quote → order → payment → delivery → verified impact.</li>
+      <li><strong>Agents that act, then ask</strong> — the AI proposes; a human approves every financial commitment.</li>
+      <li><strong>Provenance everywhere</strong> — every price carries source, timestamp, confidence and staleness.</li>
+      <li><strong>Honest fallbacks</strong> — when a provider is not configured the API says so instead of inventing a result.</li>
+    </ul>
+    <div class="card">
+      <h3>Five layers</h3>
+      <ul style="padding-left:16px">
+        <li>Marketplace &amp; demand board</li>
+        <li>Explainable matching engine</li>
+        <li>Multi-agent orchestration with approvals</li>
+        <li>Logistics, storage &amp; delivery proof</li>
+        <li>Impact ledger with calculations</li>
+      </ul>
+    </div>
+  </div>
+  <div class="pill" style="align-self:flex-start">Runs today on SQLite; Postgres + PostGIS migration included</div>
+  <div class="foot"><span>Product</span><span>Slide 4 / 20</span></div>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">Product tour</div>
+  <h2>Every role gets its own surface</h2>
+  <div class="grid3">
+    <div class="card"><h3>Farmer / cooperative</h3><p>Dashboard, listing wizard, harvest urgency, sales, impact.</p></div>
+    <div class="card"><h3>Buyer</h3><p>Demand board, matches, quotes, orders, delivery tracking.</p></div>
+    <div class="card"><h3>Transporter</h3><p>Vehicles, availability windows, assigned deliveries, proof of delivery.</p></div>
+    <div class="card"><h3>Storage provider</h3><p>Capacity, temperature range, reservations that cannot be oversold.</p></div>
+    <div class="card"><h3>Admin / support</h3><p>Verification queues, moderation, transactions, disputes, audit log, system health.</p></div>
+    <div class="card"><h3>AI surfaces</h3><p>Assistant, command centre with live executions, approvals and token spend.</p></div>
+  </div>
+  <p class="muted" style="margin-top:4px">Plus: public landing page, marketplace, market intelligence, food-loss workspace, impact ledger, notifications, settings — responsive down to 360px at 48px touch targets.</p>
+  <div class="foot"><span>Interfaces</span><span>Slide 5 / 20</span></div>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">Farmer journey</div>
+  <h2>List produce in the way that suits the farm</h2>
+  <div class="grid2">
+    <div class="card">
+      <h3>Web wizard</h3>
+      <ul><li>Crop, variety, grade, quantity + Nigerian unit</li><li>GPS or map pin, harvest and availability dates</li><li>Asking price, photos, usable-window</li></ul>
+    </div>
+    <div class="card">
+      <h3>Voice / WhatsApp / offline</h3>
+      <ul><li>Speak or type: "200 crates of tomatoes, Ilorin West, 48 hours"</li><li>Deterministic extraction in English, Yorùbá, Hausa and Igbo crop words</li><li>Mobile drafts and outbox sync on reconnect, with conflict banners</li></ul>
+    </div>
+  </div>
+  <p class="muted" style="margin-top:4px">Units are configurable per crop — a tomato crate is 20 kg, a tomato basket is 50 kg, the platform basket is 25 kg — and conversions come from the database, not from hardcoded constants.</p>
+  <div class="foot"><span>Supply capture</span><span>Slide 6 / 20</span></div>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">Buyer journey</div>
+  <h2>Demand becomes a ranked, explained shortlist</h2>
+  <div class="grid2">
+    <ul>
+      <li>Post a requirement: crop, quantity, grade, budget, delivery window, recurring cadence.</li>
+      <li>See supply that actually exists, filtered by real availability — never a stale catalogue.</li>
+      <li>Negotiate with quotations, counters and a full history chain.</li>
+      <li>Create an order that reserves stock atomically, so two buyers cannot buy the same crates.</li>
+    </ul>
+    <div class="card">
+      <h3>Proof from the live demo</h3>
+      <p><code>LST-DEMO200</code> — 200 crates of tomato, grade A, ₦18,000/crate.</p>
+      <p style="margin-top:10px">Buyer A demand <code>DMD-DEMOA100</code> (100 crates) and Buyer B <code>DMD-DEMOB100</code> (100 crates) both match, with scores 98.9 and 98.6 and a per-factor breakdown.</p>
+    </div>
+  </div>
+  <div class="foot"><span>Demand &amp; discovery</span><span>Slide 7 / 20</span></div>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">Matching engine</div>
+  <h2>Explainable, not opaque</h2>
+  <ul>
+    <li>Weighted score across crop compatibility, quantity fit, distance, price, quality/grade, delivery timing and supplier reliability.</li>
+    <li>Every persisted match stores its factor breakdown and a plain-language explanation — a farmer can see <em>why</em> one buyer ranked above another.</li>
+    <li>Re-running matching is idempotent: accepted and rejected decisions survive, no duplicate rows.</li>
+    <li>Only a party to the match can accept or reject it, and acceptance never silently creates an order.</li>
+  </ul>
+  <div class="grid3" style="margin-top:6px">
+    <div class="card"><div class="stat">98.9<small>Buyer A — Ilorin West, 100 crates</small></div></div>
+    <div class="card"><div class="stat">98.6<small>Buyer B — Ilorin East, 100 crates</small></div></div>
+    <div class="card"><div class="stat">7<small>weighted factors, all inspectable</small></div></div>
+  </div>
+  <div class="foot"><span>Matching</span><span>Slide 8 / 20</span></div>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">Market intelligence</div>
+  <h2>Prices you can audit</h2>
+  <ul>
+    <li>Every observation stores <code>source</code>, <code>observed_at</code>, <code>confidence</code>, <code>is_demo</code>, plus computed <code>age_hours</code> and <code>stale</code>.</li>
+    <li>Trends are computed from real buckets (OLS slope and R² on bucket medians), not invented points.</li>
+    <li>Market comparison ranks markets for a crop and state and shows the best/worst spread.</li>
+    <li>Recommendations cite the observations behind them and say "insufficient verified data" when there is not enough — the platform never invents a price.</li>
+  </ul>
+  <p class="muted" style="margin-top:4px">Seeded demo observations are labelled; a stale or thin series is reported honestly instead of being smoothed into a confident number.</p>
+  <div class="foot"><span>Market data</span><span>Slide 9 / 20</span></div>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">Food-loss engine</div>
+  <h2>Act before the produce dies</h2>
+  <div class="grid3">
+    <div class="card"><h3>Perishability rules</h3><p>Configurable per crop and handling condition, sourced from the crop profile with an explicit fallback.</p></div>
+    <div class="card"><h3>Urgency signal</h3><p>Remaining usable hours, a spoilage score with named contributing factors, critical → urgent → watch → stable.</p></div>
+    <div class="card"><h3>Action, not alerts</h3><p>Nearest cold storage with real capacity, nearby buyers, alternative markets, and one-tap lists to act on.</p></div>
+  </div>
+  <p style="margin-top:4px"><strong>Verified rescue only.</strong> Produce counts as rescued when the order is delivered or completed and an <code>ImpactRecord</code> is written — never merely because an alert was sent.</p>
+  <p class="muted">Live demo: tomato stock scored 64/100 urgency, flagged "₦3.6m at risk" with 48 h usable.</p>
+  <div class="foot"><span>Food loss</span><span>Slide 10 / 20</span></div>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">Multi-agent AI</div>
+  <h2>One orchestrator, eight specialists</h2>
+  <div class="grid4">
+    <div class="card"><h3>Supply</h3><p>Quantifies unreserved stock the farmer actually has.</p></div>
+    <div class="card"><h3>Demand</h3><p>Finds open buyer requirements for the crop and region.</p></div>
+    <div class="card"><h3>Market</h3><p>Retrieves verified observations with provenance.</p></div>
+    <div class="card"><h3>Matching</h3><p>Ranks counterparties with a weighted score.</p></div>
+    <div class="card"><h3>Logistics</h3><p>Estimates cost and capacity; never claims availability.</p></div>
+    <div class="card"><h3>Quality</h3><p>Visual grading triage, labelled as an estimate.</p></div>
+    <div class="card"><h3>Negotiation</h3><p>Fair offer ranges grounded in verified prices.</p></div>
+    <div class="card"><h3>Risk</h3><p>Flags signals for review, never accuses.</p></div>
+  </div>
+  <p class="muted" style="margin-top:6px">LangGraph state machine with typed state, persistent checkpoints, retries, per-node durations, tool-call records and token/cost tracking — each execution visible on a live command centre.</p>
+  <div class="foot"><span>Agent architecture</span><span>Slide 11 / 20</span></div>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">Human in the loop</div>
+  <h2>The AI proposes. A person commits.</h2>
+  <div class="grid2">
+    <ul>
+      <li>A task stops at <strong>awaiting approval</strong> with a structured proposal: buyer, quantity, price, transport estimate, risk flags.</li>
+      <li>Approve, reject, modify, escalate or pause — with a note and the reason persisted.</li>
+      <li>No order exists before approval, and approval is idempotent: retrying the decision cannot double-create.</li>
+      <li>Users can inject instructions mid-run, pause and resume, cancel uncommitted work, or report an incorrect answer.</li>
+    </ul>
+    <div class="card">
+      <h3>Why it matters here</h3>
+      <p>A farmer in Ilorin sees exactly what will be sold, to whom, at what price, and what the truck will cost — before anything becomes a commitment.</p>
+    </div>
+  </div>
+  <div class="foot"><span>Approvals</span><span>Slide 12 / 20</span></div>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">Logistics</div>
+  <h2>Costed, capacity-checked, consolidated</h2>
+  <ul>
+    <li>Transparent estimate: base fee + distance × tonnes × rate + refrigeration surcharge, itemised with the rule values and provenance.</li>
+    <li>Availability is only reported when a confirmed vehicle window covers the required date, the origin state and the load.</li>
+    <li>Assignment creates a delivery with a tracking code; consolidation checks whether several orders fit one vehicle and what that saves.</li>
+    <li>Tracking events, proof-of-delivery photo and signature, buyer confirmation, and disputes when reality differs.</li>
+  </ul>
+  <p class="muted" style="margin-top:4px">Distance uses an internal haversine implementation against state centroids, so the platform works with no maps key — Google/OSM stays a configuration switch.</p>
+  <div class="foot"><span>Logistics</span><span>Slide 13 / 20</span></div>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">Money &amp; messages</div>
+  <h2>Payments and notifications that cannot lie</h2>
+  <div class="grid2">
+    <div class="card"><h3>Payments</h3><ul><li>Paystack / Flutterwave adapters behind one interface</li><li>Signature-verified webhooks, idempotent by provider event id</li><li>An order is paid only from a verified server-side event</li><li>Refunds are staff-only and labelled when the provider is sandbox</li></ul></div>
+    <div class="card"><h3>Notifications</h3><ul><li>In-app, SMS, email, WhatsApp and push behind one service</li><li>Per-user channel and category preferences</li><li>Delivery status and retries recorded per message</li><li>Console adapters report "simulated" rather than pretending to send</li></ul></div>
+  </div>
+  <div class="foot"><span>Transactions</span><span>Slide 14 / 20</span></div>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">Trust &amp; administration</div>
+  <h2>A control room for the platform</h2>
+  <div class="grid3">
+    <div class="card"><h3>Verification</h3><p>Farmer, buyer and transporter queues with audited decisions.</p></div>
+    <div class="card"><h3>Moderation</h3><p>Listing queue, rejection reasons, duplicate detection.</p></div>
+    <div class="card"><h3>Disputes</h3><p>Open by a party, reviewed and resolved with evidence attached.</p></div>
+  </div>
+  <p class="muted" style="margin-top:6px">Every mutation writes an audit row with actor, role, before/after, IP and request id. Support can read transactions and moderate; only an admin changes roles or platform configuration.</p>
+  <div class="foot"><span>Administration</span><span>Slide 15 / 20</span></div>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">Impact</div>
+  <h2>Numbers with a provenance trail</h2>
+  <p class="muted">Twelve metrics, each returning value, unit, calculation, source, period and whether it is measured or estimated.</p>
+  <div class="grid4" style="margin-top:6px">
+    <div class="card"><h3>Registered farmers</h3><p class="tiny">COUNT(users) WHERE role='farmer' AND created_at ≤ period_end</p></div>
+    <div class="card"><h3>Verified buyers</h3><p class="tiny">COUNT(buyer_profiles) WHERE verification_status='verified'</p></div>
+    <div class="card"><h3>Volume coordinated</h3><p class="tiny">SUM(order.quantity_kg) for completed orders</p></div>
+    <div class="card"><h3>Verified rescued</h3><p class="tiny">SUM(ImpactRecord) where kind = food_rescue_verified</p></div>
+    <div class="card"><h3>Matching time</h3><p class="tiny">AVG(listing.created_at → matched_at) in hours</p></div>
+    <div class="card"><h3>Delivery success</h3><p class="tiny">delivered / assigned deliveries</p></div>
+    <div class="card"><h3>Logistics cost</h3><p class="tiny">AVG(delivery.cost) for completed deliveries</p></div>
+    <div class="card"><h3>Transaction value</h3><p class="tiny">SUM(order.total_amount) for paid/completed</p></div>
+  </div>
+  <div class="foot"><span>Impact ledger</span><span>Slide 16 / 20</span></div>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">Engineering</div>
+  <h2>Built to be reviewed, not just demoed</h2>
+  <div class="grid4">
+    <div class="card"><div class="stat">244<small>API routes across 27 domain routers</small></div></div>
+    <div class="card"><div class="stat">47<small>normalised tables with Alembic migrations</small></div></div>
+    <div class="card"><div class="stat">451<small>tests passing, including concurrency and webhook replays</small></div></div>
+    <div class="card"><div class="stat">0<small>silent mocks — every fallback is labelled</small></div></div>
+  </div>
+  <ul style="margin-top:6px">
+    <li>FastAPI + SQLAlchemy 2 + Pydantic v2, consistent error envelope, cursor-free page envelopes, rate limiting and JWT refresh rotation with reuse detection.</li>
+    <li>Next.js 15 App Router with React Query, zod-validated forms, role-aware navigation and real loading/empty/error states.</li>
+    <li>Expo mobile app with offline drafts and an outbox queue; Docker Compose, CI pipeline and a one-command launcher included.</li>
+  </ul>
+  <div class="foot"><span>Stack &amp; quality</span><span>Slide 17 / 20</span></div>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">Demo scenario</div>
+  <h2>200 crates, 48 hours, two buyers</h2>
+  <ul>
+    <li>Farmer Amina submits <code>LST-DEMO200</code>: 200 crates of tomato, grade A, ₦18,000/crate, Ilorin West.</li>
+    <li>The orchestrator classifies intent, plans, then runs supply → demand → market → matching → logistics → risk.</li>
+    <li>The task stops at <strong>awaiting approval</strong> with two ranked buyers, a costed transport estimate and risk flags.</li>
+    <li>The farmer approves; two orders are created — 100 crates each, ₦1,827,000 each — and stock is reserved exactly once.</li>
+    <li>The command centre shows every execution; the impact ledger updates from the stored rows.</li>
+  </ul>
+  <div class="pill" style="align-self:flex-start">Runs with no paid integration: deterministic agent provider, sandbox payments, dry-run WhatsApp</div>
+  <div class="foot"><span>End-to-end</span><span>Slide 18 / 20</span></div>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">Roadmap</div>
+  <h2>Shipped now, previewed next</h2>
+  <div class="grid2">
+    <div class="card"><h3>Live today</h3><ul><li>Marketplace, matching, quotes, orders, payments</li><li>AI assistant + command centre with approvals</li><li>Market intelligence, food-loss workspace, impact ledger</li><li>Logistics, deliveries, disputes, admin &amp; analytics</li></ul></div>
+    <div class="card"><h3>API live, screens coming</h3><ul><li>Quality intelligence (vision triage)</li><li>Risk &amp; fraud signals</li><li>Forecast studio</li><li>WhatsApp &amp; voice channel</li><li>Cold-storage marketplace</li></ul></div>
+  </div>
+  <p class="muted" style="margin-top:4px">Preview endpoints are already callable; the UI ships next. Nothing is removed to make the demo look finished.</p>
+  <div class="foot"><span>Roadmap</span><span>Slide 19 / 20</span></div>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">With thanks</div>
+  <h2>Built for Kwara, with great partners</h2>
+  <div class="credit">
+    <div class="row"><div><strong>Neo by Project Discovery</strong><div class="tiny">Agent platform used to design, build, test and operate AGROCONNECT AI</div></div><span class="pill">Build partner</span></div>
+    <div class="row"><div><strong>DeepSeek</strong><div class="tiny">Model and reasoning infrastructure behind the AI experience</div></div><span class="pill">AI partner</span></div>
+    <div class="row"><div><strong>Kwara AI</strong><div class="tiny">Organiser of the programme and host of the Kwara build</div></div><span class="pill">Organiser</span></div>
+  </div>
+  <p class="muted" style="margin-top:auto">Thank you — questions, and then let's run the demo.</p>
+  <div class="foot"><span>Credits</span><span>Slide 20 / 20</span></div>
+</section>
+
+</div>
+<div class="hint">← → or click to navigate · press P to print / save as PDF</div>
+<script>
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  let i = 0;
+  function show(n){ i = Math.max(0, Math.min(slides.length - 1, n)); slides.forEach((s,idx)=>s.classList.toggle('active', idx===i)); }
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') { e.preventDefault(); show(i+1); }
+    if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); show(i-1); }
+    if (e.key.toLowerCase() === 'p') { e.preventDefault(); window.print(); }
+    if (e.key === 'Home') show(0);
+    if (e.key === 'End') show(slides.length-1);
+  });
+  document.addEventListener('click', e => { if (!e.target.closest('a')) show(i+1); });
+</script>
+</body>
+</html>
