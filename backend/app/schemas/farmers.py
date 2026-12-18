@@ -6,7 +6,7 @@ from typing import Any
 
 from pydantic import BaseModel, ConfigDict, Field
 
-from app.schemas.auth import UserPublic
+from app.schemas.auth import PublicUserOut, UserPublic
 
 
 class ORMModel(BaseModel):
@@ -51,7 +51,7 @@ class FarmerProfileOut(ORMModel):
 
 
 class FarmerDetailOut(FarmerProfileOut):
-    user: UserPublic | None = None
+    user: UserPublic | PublicUserOut | None = None
     cooperative_name: str | None = None
     farms: list["FarmOut"] = Field(default_factory=list)
     auto_created: bool = Field(
@@ -60,7 +60,7 @@ class FarmerDetailOut(FarmerProfileOut):
 
 
 class FarmerCreateOut(FarmerProfileOut):
-    user: UserPublic | None = None
+    user: UserPublic | PublicUserOut | None = None
 
 
 class VerificationIn(BaseModel):

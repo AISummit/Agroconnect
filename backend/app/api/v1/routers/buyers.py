@@ -21,6 +21,7 @@ from app.schemas.auth import UserPublic
 from app.schemas.buyers import BuyerAnalyticsOut, BuyerProfileIn, BuyerProfileOut, BuyerProfileUpdate
 from app.schemas.farmers import VerificationIn, VerificationOut
 from app.services import audit
+from app.services.privacy import public_user_view
 from app.services.notifications import notify
 
 router = APIRouter()
@@ -48,11 +49,11 @@ def _require_my_profile(db: Session, user: User) -> BuyerProfile:
     return profile
 
 
-def _out(db: Session, profile: BuyerProfile) -> BuyerProfileOut:
+def _out(db: Session, profile: BuyerProfile, viewer: User | None = None) -> BuyerProfileOut:
     out = BuyerProfileOut.model_validate(profile)
     user = db.get(User, profile.user_id)
     if user is not None:
-        out.user = UserPublic.model_validate(user)
+        out.user = public_user_view(user, viewer)
     return out
 
 
@@ -93,7 +94,7 @@ def create_buyer(payload: BuyerProfileIn, user: User = Depends(get_current_user)
                  actor=user, after=audit.snapshot(profile), **_meta(meta))
     db.commit()
     db.refresh(profile)
-    return _out(db, profile)
+    return _out(db, profile, viewer=user)
 
 
 @router.get("", response_model=Page[BuyerProfileOut], summary="List buyer profiles (staff: all, buyer: own)")
@@ -111,13 +112,13 @@ def list_buyers(params: PageParams = Depends(), state: str | None = Query(defaul
         stmt = stmt.where(BuyerProfile.business_name.ilike(f"%{q.strip()}%"))
     stmt = stmt.order_by(BuyerProfile.created_at.desc())
     rows, total = paginate_query(db, stmt, params)
-    return Page[BuyerProfileOut](items=[_out(db, row) for row in rows], meta=page_meta(total, params),
+    return Page[BuyerProfileOut](items=[_out(db, row, viewer=user) for row in rows], meta=page_meta(total, params),
                                  filters={"state": state, "verification_status": verification_status, "q": q})
 
 
 @router.get("/me", response_model=BuyerProfileOut, summary="My buyer profile")
 def read_my_profile(user: User = Depends(get_current_user), db: Session = Depends(get_db)):
-    return _out(db, _require_my_profile(db, user))
+    return _out(db, _require_my_profile(db, user), viewer=user)
 
 
 @router.patch("/me", response_model=BuyerProfileOut, summary="Update my buyer profile")
@@ -131,7 +132,7 @@ def update_my_profile(payload: BuyerProfileUpdate, user: User = Depends(get_curr
                  actor=user, before=before, after=audit.snapshot(profile), **_meta(meta))
     db.commit()
     db.refresh(profile)
-    return _out(db, profile)
+    return _out(db, profile, viewer=user)
 
 
 @router.get("/me/analytics", response_model=BuyerAnalyticsOut, summary="Buyer analytics from demand and orders")
@@ -228,4 +229,4 @@ def verify_buyer(buyer_id: str, payload: VerificationIn,
 @router.get("/{buyer_id}", response_model=BuyerProfileOut, summary="Buyer profile detail")
 def get_buyer(buyer_id: str, user: User = Depends(get_current_user), db: Session = Depends(get_db)):
     profile = _get_profile(db, buyer_id)
-    return _out(db, profile)
+    return _out(db, profile, viewer=user)

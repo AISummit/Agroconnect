@@ -9,10 +9,10 @@ from sqlalchemy.orm import Session
 from app.constants import ROLE_ADMIN, ROLE_SUPPORT
 from app.core.db import get_db
 from app.core.deps import ClientMeta, client_meta, get_current_user
-from app.core.errors import AuthenticationError, PermissionDenied, ValidationFailed
+from app.core.errors import AuthenticationError, NotFoundError, PermissionDenied, ValidationFailed
 from app.core.security import hash_password, verify_password
 from app.models import RefreshToken, User, utcnow
-from app.schemas.auth import UserPublic
+from app.schemas.auth import PublicUserOut, UserPublic
 from app.schemas.users import (
     AvatarOut,
     NotificationFlags,
@@ -24,6 +24,7 @@ from app.schemas.users import (
     UserUpdateIn,
 )
 from app.services import audit, storage
+from app.services.privacy import public_user_view
 
 router = APIRouter()
 
@@ -156,17 +157,10 @@ def update_preferences(
     return _preferences(user)
 
 
-@router.get("/{user_id}", response_model=UserPublic, summary="Read a public user profile")
+@router.get("/{user_id}", response_model=UserPublic | PublicUserOut,
+            summary="Read a user profile (contact details only for self or staff)")
 def read_user(user_id: str, db: Session = Depends(get_db), current: User = Depends(get_current_user)):
-    if user_id != current.id and current.role not in STAFF_ROLES:
-        target = db.get(User, user_id)
-        if target is None:
-            from app.core.errors import NotFoundError
-
-            raise NotFoundError("User not found")
     target = db.get(User, user_id)
     if target is None:
-        from app.core.errors import NotFoundError
-
         raise NotFoundError("User not found")
-    return UserPublic.model_validate(target)
+    return public_user_view(target, current)

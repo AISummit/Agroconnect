@@ -49,6 +49,7 @@ from app.schemas.farmers import (
     VerificationOut,
 )
 from app.services import audit
+from app.services.privacy import public_user_view
 from app.services.geo import resolve_coordinates
 from app.services.notifications import notify
 
@@ -143,10 +144,10 @@ def _farm_out(farm: Farm) -> FarmOut:
     return out
 
 
-def _profile_out(db: Session, profile: FarmerProfile, *, detail: bool = False) -> FarmerProfileOut:
+def _profile_out(db: Session, profile: FarmerProfile, *, detail: bool = False, viewer: User | None = None) -> FarmerProfileOut:
     out = (FarmerDetailOut if detail else FarmerProfileOut).model_validate(profile)
     if detail:
-        out.user = UserPublic.model_validate(db.get(User, profile.user_id))
+        out.user = public_user_view(db.get(User, profile.user_id), viewer)
         if profile.cooperative_id:
             coop = db.get(Cooperative, profile.cooperative_id)
             out.cooperative_name = coop.name if coop else None
@@ -238,7 +239,7 @@ def list_farmers(
 def read_my_profile(user: User = Depends(get_current_user), db: Session = Depends(get_db),
                     meta=Depends(client_meta)):
     profile, created = _get_or_create_profile(db, user, meta)
-    out = _profile_out(db, profile, detail=True)
+    out = _profile_out(db, profile, detail=True, viewer=user)
     out.auto_created = created
     return out
 
@@ -614,4 +615,4 @@ def verify_farmer(farmer_id: str, payload: VerificationIn,
 @router.get("/{farmer_id}", response_model=FarmerDetailOut, summary="Farmer profile detail")
 def get_farmer(farmer_id: str, db: Session = Depends(get_db), user: User = Depends(get_current_user)):
     profile = _get_profile(db, farmer_id)
-    return _profile_out(db, profile, detail=True)
+    return _profile_out(db, profile, detail=True, viewer=user)

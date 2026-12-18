@@ -65,6 +65,20 @@ class UserPublic(ORMModel):
     created_at: datetime | None = None
 
 
+class PublicUserOut(ORMModel):
+    """Safe profile of another user: no email, phone, MFA or login metadata."""
+
+    id: str
+    full_name: str
+    role: str
+    is_verified: bool = False
+    verification_status: str | None = None
+    state: str | None = None
+    lga: str | None = None
+    avatar_url: str | None = None
+    created_at: datetime | None = None
+
+
 class TokenOut(BaseModel):
     access_token: str
     refresh_token: str

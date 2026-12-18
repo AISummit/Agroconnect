@@ -6,7 +6,7 @@ from typing import Any
 
 from pydantic import BaseModel, ConfigDict, Field
 
-from app.schemas.auth import UserPublic
+from app.schemas.auth import PublicUserOut, UserPublic
 
 
 class ORMModel(BaseModel):
@@ -58,7 +58,7 @@ class BuyerProfileOut(ORMModel):
     credit_terms: str | None = None
     monthly_volume_kg: float | None = None
     created_at: datetime | None = None
-    user: UserPublic | None = None
+    user: UserPublic | PublicUserOut | None = None
 
 
 class BuyerAnalyticsOut(BaseModel):
