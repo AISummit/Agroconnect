@@ -484,6 +484,32 @@ class PaymentEvent(Base):
     created_at = Column(DateTime(timezone=True), default=utcnow, nullable=False)
 
 
+class Escrow(Base, TimestampMixin):
+    """Buyer funds held for an order until delivery is confirmed.
+
+    Lifecycle: pending -> held -> (released | disputed -> refunded) or refunded.
+    Goods are held separately by the atomic inventory reservation on the order.
+    """
+    __tablename__ = "escrows"
+
+    id = Column(String(36), primary_key=True, default=new_id)
+    order_id = Column(String(36), ForeignKey("orders.id", ondelete="CASCADE"), nullable=False, unique=True, index=True)
+    reference = Column(String(24), unique=True, nullable=False, index=True)
+    payment_id = Column(String(36), ForeignKey("payments.id", ondelete="SET NULL"), nullable=True)
+    buyer_id = Column(String(36), ForeignKey("users.id", ondelete="CASCADE"), nullable=False, index=True)
+    farmer_id = Column(String(36), ForeignKey("users.id", ondelete="CASCADE"), nullable=False, index=True)
+    amount = Column(MONEY, nullable=False, default=0)
+    currency = Column(String(8), nullable=False, default="NGN")
+    status = Column(String(20), nullable=False, default="pending", index=True)
+    held_at = Column(DateTime(timezone=True), nullable=True)
+    release_due_at = Column(DateTime(timezone=True), nullable=True)
+    released_at = Column(DateTime(timezone=True), nullable=True)
+    released_by = Column(String(36), nullable=True)
+    refunded_at = Column(DateTime(timezone=True), nullable=True)
+    release_basis = Column(String(80), nullable=True)
+    notes = Column(Text, nullable=True)
+
+
 # --------------------------------------------------------------------------- #
 # Logistics & storage
 # --------------------------------------------------------------------------- #

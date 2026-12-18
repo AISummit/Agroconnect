@@ -19,6 +19,7 @@ REFERENCE_PREFIXES = {
     "dispute": "DSP",
     "ticket": "TKT",
     "approval": "APR",
+    "escrow": "ESC",
 }
 
 

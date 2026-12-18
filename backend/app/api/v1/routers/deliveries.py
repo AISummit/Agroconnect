@@ -237,6 +237,9 @@ def confirm_receipt(
     )
     result["delivery"] = {**result["delivery"], "tracking_code": tracking_code(delivery)}
     result["tracking_code"] = tracking_code(delivery)
+    from app.services import escrow as escrow_service
+
+    escrow_service.release_for_order(db, order, actor=user, basis="buyer_confirmed_receipt")
     audit_record(
         db,
         action="delivery.buyer_confirmed",

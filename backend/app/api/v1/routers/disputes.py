@@ -142,6 +142,9 @@ def open_dispute(
     )
     db.add(dispute)
     db.flush()
+    from app.services import escrow as escrow_service
+
+    escrow_service.mark_disputed(db, order, actor=user)
 
     order_flagged = False
     if ORDER_DISPUTED in ORDER_TRANSITIONS.get(order.status, []):

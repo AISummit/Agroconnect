@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useParams } from "next/navigation";
 import { AlertTriangle, ArrowLeft, Ban, CheckCircle2, CreditCard, FileText, Play, Receipt } from "lucide-react";
 import { PageHeader } from "@/components/domain/page-header";
+import { EscrowCard } from "@/components/domain/escrow-card";
 import { OrderTimeline } from "@/components/domain/order-timeline";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
@@ -207,6 +208,8 @@ export default function OrderDetailPage() {
 
       <div className="grid gap-4 lg:grid-cols-3">
         <div className="space-y-4 lg:col-span-2">
+          <EscrowCard orderId={data.id} />
+
           <Card>
             <CardHeader title="Order summary" actions={<StatusBadge status={data.status} />} />
             <CardContent>

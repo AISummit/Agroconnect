@@ -232,6 +232,9 @@ def apply_verified_payment(db: Session, payment: Payment, *, provider_reference:
                 after={"order_status": order.status, "payment_reference": payment.reference},
             )
 
+    from app.services import escrow as escrow_service
+
+    escrow_service.hold_for_order(db, order, payment, actor=actor)
     audit_record(db, action="payment.paid", entity_type="payment", entity_id=payment.id, actor=actor,
                  before=before, after=snapshot(payment))
     for user_id in {order.buyer_id, order.farmer_id}:
@@ -495,6 +498,9 @@ def refund_payment(db: Session, *, payment: Payment, actor: User, reason: str,
         order_service.transition(db, order, ORDER_REFUNDED, actor=actor, note=f"refund: {reason}")
         order_transitioned = True
         order_service.release_stock(db, order, reason=f"refund: {reason}")
+    from app.services import escrow as escrow_service
+
+    escrow_service.refund_for_order(db, order, actor=actor, reason=reason)
     audit_record(db, action="payment.refunded", entity_type="payment", entity_id=payment.id, actor=actor,
                  before=before, after={**snapshot(payment), "refund_amount": refund_amount, "reason": reason},
                  ip_address=ip_address, request_id=request_id)
